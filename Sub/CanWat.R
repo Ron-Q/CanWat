@@ -39,7 +39,7 @@
 #   2025-01-22 (RQ): radiation handling revised + diverse small changes and bug fixes
 #   2025-03-15 (RQ): event output as standard
 #   2025-05-15 (RQ): CHECK INPUT after parameter input, as parameter input is also edited by the users 
-#   2025-06-20 (RQ): added parameter ‘bigleaf’ and slightly ‘adjusted’ the radiation model.
+#   2025-06-20 (RQ): added parameter ‘bigleaf’ and slightly ‘adjusted’ the radiation model. .
 CWversion <- 20250620
 #-
 #-- main program ---------------------------------------------------------------
