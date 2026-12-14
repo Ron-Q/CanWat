@@ -54,7 +54,7 @@ mue <- 0.62344 # (hPa/K) : Mv/Ma  = 18.061/28.97, relation of molecular weights 
 Ra <-  287     # (J/kgK) : general gas constant
 
 #* Radiation ####
-extinct = 0.4       # Extinction coefficient, Bolstad and Gower ST (1990) "Estimation of leaf area index ..." Tree Physiology, 7:S,115–124 
+extinct = 0.4       # 0.5, Extinction coefficient, Bolstad and Gower ST (1990) "Estimation of leaf area index ..." Tree Physiology, 7:S,115–124 
 
 #* Soil Heat Flux ####
 fSHF2Rn = 0.1       # if soil heat flux is not given, the part fSHF2Rn * Rn is assumed to go in the ground
@@ -89,7 +89,7 @@ if (!exists("gcmax")) gcmax <- 0.027/4.65  # CanWat optimization using EC data (
 Sp <- 0.99     # part of the saturation capacity C necessary to reach saturated water vapor pressure within the near surface air
 if (!exists("sc.min")) sc.min <- 0.01 # part of storage from that evaporation occurs at the least, if there is water in the storage
                # be careful, increasing sc.min reduces the resistance and increases ETR
-if (!exists("sc.f")) sc.f <- 12      # non-linearity of the drying process, i.e. of the saturation of the air near the surface, check with the following line
+if (!exists("sc.f")) sc.f <- 12      # non-linearity of the drying process, i.e. of the saturation of the air near the surface, check with the following example lines
                # the higher sc.f the faster the saturation increases with the first drops on the surface 
      if(F){  # example
        sc.f <- 12 ; sc.min <- 0.01; sc0 <- (0:100)/100; sc.f.n <- c(0.1, 1,4,8,12)
@@ -100,7 +100,7 @@ if (!exists("sc.f")) sc.f <- 12      # non-linearity of the drying process, i.e.
        for (i in seq_along(sc.f.n)[-1]) {lines(sc0, (1-exp(-((1-sc.min)*sc0+sc.min)*sc.f.n[i]))/(1-exp(-sc.f.n[i]))
                                            , col=i, lwd=3, lty=c(1,2,3,4,5)[i])}
        lines(c(sc0,2), (1-exp(-((1-sc.min)*c(sc0,2)+sc.min)*sc.f.n[5]))/(1-exp(-sc.f.n[5])), col=5, lwd=2, lty=5)
-       legend("bottomright", title = expression(paste(sc[f])), legend = sc.f.n, col=seq_along(cc1.n), lty=c(1,2,3,4,5), lwd=3) #c(3,2,2,2,2))
+       legend("bottomright", title = expression(paste(sc[f])), legend = sc.f.n, col=seq_along(sc.f.n), lty=c(1,2,3,4,5), lwd=3, xpd=T) #c(3,2,2,2,2))
      }
  
 #* Plants ####  
